@@ -16,6 +16,7 @@
   --bg:#f4f6fb; --card:#ffffff; --text:#0f172a; --sub:#64748b; --line:#e2e8f0;
   --pri:#2563eb; --pri-d:#1d4ed8; --pri-l:#dbeafe;
   --ok:#16a34a; --ok-l:#dcfce7; --ng:#dc2626; --ng-l:#fee2e2;
+  --btn:#2563eb; --btn-d:#1d4ed8;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.06);
 }
 @media (prefers-color-scheme:dark){
@@ -23,6 +24,7 @@
     --bg:#0b1220; --card:#131c2e; --text:#e5e7eb; --sub:#94a3b8; --line:#243049;
     --pri:#3b82f6; --pri-d:#60a5fa; --pri-l:#172554;
     --ok:#22c55e; --ok-l:#052e16; --ng:#f87171; --ng-l:#450a0a;
+    --btn:#2563eb; --btn-d:#1d4ed8;
     --shadow:none;
   }
 }
@@ -40,8 +42,9 @@ h1{font-size:20px;margin:0}
 .stat b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--sub)}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;
-  background:var(--pri);color:#fff;cursor:pointer;min-height:56px}
-.btn:active{background:var(--pri-d)}
+  background:var(--btn);color:#fff;cursor:pointer;min-height:56px}
+.btn:active{background:var(--btn-d)}
+button:focus-visible{outline:3px solid var(--pri-d);outline-offset:2px}
 .btn.sec{background:var(--card);color:var(--pri);box-shadow:inset 0 0 0 2px var(--pri)}
 .btn.sec:active{background:var(--pri-l)}
 .btn + .btn{margin-top:10px}
@@ -49,8 +52,8 @@ h1{font-size:20px;margin:0}
 .seg button{flex:1;border:0;background:transparent;color:var(--sub);font-size:15px;padding:10px 0;border-radius:10px;cursor:pointer;min-height:44px}
 .seg button.on{background:var(--card);color:var(--pri);font-weight:700;box-shadow:var(--shadow)}
 .sect{font-size:14px;font-weight:700;margin:0 0 4px}
-.cat{padding:9px 0;border-top:1px solid var(--line)}
-.cat:first-of-type{border-top:0}
+.cat{display:block;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font-family:inherit;text-align:left;cursor:pointer;min-height:44px}
+.cat:active{background:var(--pri-l)}
 .cat .row{display:flex;justify-content:space-between;font-size:14px}
 .cat .row span:last-child{color:var(--sub);font-variant-numeric:tabular-nums}
 .bar{height:8px;background:var(--line);border-radius:99px;margin-top:6px;overflow:hidden;position:relative}
@@ -69,6 +72,12 @@ h1{font-size:20px;margin:0}
 .cnt{font-size:14px;font-variant-numeric:tabular-nums;color:var(--sub);min-width:44px;text-align:right}
 .chip{display:inline-block;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-l);border-radius:99px;padding:3px 10px}
 .q{font-size:19px;font-weight:600;margin:10px 0 0;line-height:1.7}
+.code{margin:12px 0 0;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow-x:auto;
+  font-family:"BIZ UDGothic","Osaka-Mono","MS Gothic",Menlo,Consolas,monospace;font-size:13px;line-height:1.8;white-space:pre}
+.tw{overflow-x:auto;margin-top:12px}
+.tw table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.tw th,.tw td{border:1px solid var(--line);padding:6px 14px;text-align:center}
+.tw th{background:var(--bg);font-weight:700}
 .choices{margin-top:16px;display:grid;gap:10px}
 .ch{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:2px solid var(--line);background:var(--card);color:var(--text);
   border-radius:14px;padding:14px;font-size:17px;cursor:pointer;min-height:58px;font-family:inherit}
@@ -86,6 +95,27 @@ h1{font-size:20px;margin:0}
 .fb.ok h3{color:var(--ok)} .fb.ng h3{color:var(--ng)}
 .fb p{margin:4px 0 0;font-size:15px}
 .next{margin-top:14px}
+/* iPhone SE（375×667）など小さい画面：問題と4択を1画面に収める */
+@media (max-width:400px),(max-height:700px){
+  #app{padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 20px)}
+  .card{padding:12px 14px;margin-top:10px}
+  .stats{margin-top:10px;gap:8px}
+  .stat{padding:8px 6px}
+  .stat b{font-size:22px}
+  .q{font-size:17px;line-height:1.55;margin-top:6px}
+  .choices{margin-top:10px;gap:8px}
+  .ch{font-size:16px;line-height:1.4;padding:8px 12px;min-height:48px;gap:10px}
+  .ch .k{width:26px;height:26px;font-size:13px}
+  .code{margin-top:8px;padding:8px 10px;line-height:1.6}
+  .tw{margin-top:8px}
+  .tw table{font-size:14px;line-height:1.4}
+  .tw th,.tw td{padding:4px 12px}
+  .fb{margin-top:10px;padding:10px 14px}
+  .fb p{line-height:1.5}
+  .btn{padding:12px;min-height:50px}
+}
+/* 「次へ」は画面下に固定し、スクロールせずに押せるようにする */
+.next{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);box-shadow:0 0 0 6px var(--bg)}
 /* 結果 */
 .score{text-align:center;padding:10px 0 6px}
 .score b{font-size:64px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -109,9 +139,17 @@ const INTERVAL = [0, 1, 3, 7, 14];   // 習熟度ごとの次回出題までの�
 const LABEL = ['ア', 'イ', 'ウ', 'エ'];
 
 /* ---------- 保存データ ---------- */
-function fresh() { return { box: {}, hist: {}, daily: null, n: 5 }; }
+function fresh() { return { box: {}, hist: {}, daily: null, n: 10, v: 2 }; }
 function load() {
-  try { const r = localStorage.getItem(KEY); if (r) return Object.assign(fresh(), JSON.parse(r)); } catch (e) {}
+  try {
+    const r = localStorage.getItem(KEY);
+    if (r) {
+      const raw = JSON.parse(r), s = Object.assign(fresh(), raw);
+      if (!(raw.v >= 2)) s.n = 10;  // 旧版（初期値5問）の端末は一度だけ10問に切り替える
+      if (s.daily && !s.daily.ids.every(id => BY[id])) s.daily = null;  // 廃止した問題を含む途中データは破棄
+      return s;
+    }
+  } catch (e) {}
   return fresh();
 }
 let S = load();
@@ -140,49 +178,75 @@ function shuffle(arr, r) {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- 出題ロジック ---------- */
-// 復習期限が来た問題（間違えた問題ほど優先）→ 未出題の問題 → 先の復習分、の順に選ぶ
-function pickIds(n) {
+const newPer = n => n - Math.ceil(n * 0.6);   // 1セットに確保する未出題の枠
+// 選択肢は毎回並べ替え、位置で覚えてしまうのを防ぐ（ord[問題番号] = 表示順）
+function orders(ids) { const o = {}; ids.forEach(id => o[id] = shuffle([0, 1, 2, 3], Math.random)); return o; }
+const ordOf = (d, id) => (d.ord && d.ord[id]) || [0, 1, 2, 3];
+// 復習期限が来た問題（間違えた問題、次に期限の古い順）→ 未出題の問題 → 先の復習分、の順に選ぶ
+function pickIds(n, cat) {
+  const pool = cat ? QS.filter(q => q.cat === cat) : QS;
   const t = ymd();
   const h = S.hist[t] || { sets: 0, ids: [] };
   const r = rng(t + ':' + (h.sets || 0));
   const asked = new Set(h.ids || []);
   const bx = id => S.box[id];
-  const dueQ = QS.filter(q => bx(q.id) && bx(q.id).due <= t && !asked.has(q.id))
-    .sort((a, b) => bx(a.id).b - bx(b.id).b || bx(a.id).due.localeCompare(bx(b.id).due));
-  const newQ = shuffle(QS.filter(q => !bx(q.id) && !asked.has(q.id)), r);
-  const restQ = QS.filter(q => bx(q.id) && bx(q.id).due > t && !asked.has(q.id))
+  const dueQ = pool.filter(q => bx(q.id) && bx(q.id).due <= t && !asked.has(q.id))
+    .sort((a, b) => (bx(a.id).b > 0) - (bx(b.id).b > 0) || bx(a.id).due.localeCompare(bx(b.id).due));
+  const newQ = shuffle(pool.filter(q => !bx(q.id) && !asked.has(q.id)), r);
+  const restQ = pool.filter(q => bx(q.id) && bx(q.id).due > t && !asked.has(q.id))
     .sort((a, b) => bx(a.id).due.localeCompare(bx(b.id).due));
-  const maxDue = Math.ceil(n * 0.6);
+  const maxDue = n - newPer(n);
   let out = dueQ.slice(0, maxDue);
   out = out.concat(newQ.slice(0, n - out.length));
   if (out.length < n) out = out.concat(dueQ.slice(maxDue, maxDue + n - out.length));
   if (out.length < n) out = out.concat(restQ.slice(0, n - out.length));
-  if (out.length < n) out = out.concat(shuffle(QS.filter(q => !out.includes(q)), r).slice(0, n - out.length));
+  if (out.length < n) out = out.concat(shuffle(pool.filter(q => !out.includes(q)), r).slice(0, n - out.length));
   return shuffle(out, r).map(q => q.id);
 }
 
-function startSet() {
+function startSet(cat) {
   const t = ymd();
-  const ids = pickIds(S.n);
+  const ids = pickIds(S.n, cat);
   const h = S.hist[t] || (S.hist[t] = { n: 0, c: 0, sets: 0, ids: [] });
   h.sets = (h.sets || 0) + 1;
   h.ids = (h.ids || []).concat(ids);
-  S.daily = { date: t, ids, idx: 0, res: [], picked: null, done: false };
-  save(); view = 'quiz'; render();
+  S.daily = { date: t, ids, idx: 0, res: [], picked: null, done: false, ord: orders(ids) };
+  save(); view = 'quiz'; render(); window.scrollTo(0, 0);
+}
+
+// 間違えた問題だけの解き直し。練習なので、正答率や復習予定には反映しない
+function startRetry() {
+  const ids = S.daily.res.filter(r => !r.ok).map(r => r.id);
+  if (!ids.length) return;
+  S.daily = { date: ymd(), ids, idx: 0, res: [], picked: null, done: false, ord: orders(ids), retry: true };
+  save(); view = 'quiz'; render(); window.scrollTo(0, 0);
 }
 
 function answer(i) {
   const d = S.daily; if (!d || d.picked != null || d.done) return;
   const q = BY[d.ids[d.idx]], ok = i === q.a, t = ymd();
   d.picked = i; d.res.push({ id: q.id, ok, pick: i });
+  if (!d.retry) record(q, ok, t);
+  save(); render();
+  const nx = app.querySelector('.next'); if (nx) { nx.focus({ preventScroll: true }); showFeedback(); }
+}
+
+// 解説が「次へ」ボタンに隠れないところまでスクロールする
+function showFeedback() {
+  const fb = app.querySelector('.fb'), nx = app.querySelector('.next');
+  const over = fb.getBoundingClientRect().bottom + nx.offsetHeight + 24 - window.innerHeight;
+  if (over > 0) window.scrollBy(0, Math.min(over, fb.getBoundingClientRect().top - 10));
+}
+
+function record(q, ok, t) {
   const b = S.box[q.id] || { b: 0, due: t, seen: 0, ok: 0 };
   b.seen++; if (ok) b.ok++;
-  b.b = ok ? Math.min(b.b + 1, 4) : 0;
-  b.due = addDays(t, ok ? INTERVAL[b.b] : 0);
+  // 期限より早く解いて正解しても習熟度は上げない（同じ日の連続正解で「定着」になるのを防ぐ）
+  if (!ok) { b.b = 0; b.due = t; }
+  else if (b.due <= t) { b.b = Math.min(b.b + 1, 4); b.due = addDays(t, INTERVAL[b.b]); }
   S.box[q.id] = b;
   const h = S.hist[t] || (S.hist[t] = { n: 0, c: 0, sets: 1, ids: [] });
   h.n++; if (ok) h.c++;
-  save(); render();
 }
 
 function next() {
@@ -204,7 +268,7 @@ const app = document.getElementById('app');
 
 function homeView() {
   const t = ymd(), h = S.hist[t] || { n: 0, c: 0 };
-  const seenN = Object.keys(S.box).length;
+  const seenN = QS.filter(q => S.box[q.id]).length;
   const tot = Object.values(S.box).reduce((a, b) => [a[0] + b.seen, a[1] + b.ok], [0, 0]);
   const rate = tot[0] ? Math.round(tot[1] / tot[0] * 100) + '%' : '–';
   const weak = Object.values(S.box).filter(b => b.b === 0).length;
@@ -216,12 +280,14 @@ function homeView() {
   else if (h.sets > 0) btn = `<button class="btn" data-act="start">もう1セット挑戦（${S.n}問）</button>`;
   else btn = `<button class="btn" data-act="start">今日の${S.n}問をはじめる</button>`;
   const todayLine = h.n > 0 ? `今日：${h.n}問に回答、${h.c}問正解` : '今日はまだ解いていません';
+  const left = QS.length - seenN;
+  const pace = left ? `<div class="sub" style="margin-top:10px">未出題は残り${left}問。1日1セットなら約${Math.ceil(left / newPer(S.n))}日で一巡します</div>` : '';
   const cats = CATS.map(c => {
     const qs = QS.filter(q => q.cat === c);
     const seen = qs.filter(q => S.box[q.id]).length;
     const mas = qs.filter(q => S.box[q.id] && S.box[q.id].b >= 3).length;
-    return `<div class="cat"><div class="row"><span>${esc(c)}</span><span>定着 ${mas} / ${qs.length}</span></div>
-      <div class="bar"><i class="seen" style="width:${seen / qs.length * 100}%"></i><i class="mas" style="width:${mas / qs.length * 100}%"></i></div></div>`;
+    return `<button class="cat" data-act="cat" data-cat="${esc(c)}"><div class="row"><span>${esc(c)}</span><span>定着 ${mas} / ${qs.length}</span></div>
+      <div class="bar"><i class="seen" style="width:${seen / qs.length * 100}%"></i><i class="mas" style="width:${mas / qs.length * 100}%"></i></div></button>`;
   }).join('');
   return `
   <div class="head"><div><h1>情報Ⅰ 毎日ドリル</h1><div class="sub">${dt.getMonth() + 1}月${dt.getDate()}日（${wd}）</div></div></div>
@@ -235,35 +301,45 @@ function homeView() {
     ${btn}
     <div class="sub" style="margin-top:14px">1回の問題数</div>
     <div class="seg">${[5, 10, 20].map(n => `<button data-act="n" data-n="${n}" class="${S.n === n ? 'on' : ''}">${n}問</button>`).join('')}</div>
+    ${pace}
   </div>
   <div class="card">
     <p class="sect">分野ごとの進み具合</p>
+    <div class="sub" style="margin-bottom:6px">分野を押すと、その分野だけを練習できます</div>
     ${cats}
     <div class="legend"><span><em style="background:var(--pri-l)"></em>出題済み（${seenN}/${QS.length}）</span><span><em style="background:var(--pri)"></em>定着</span></div>
   </div>
   <div style="text-align:center"><button class="link" data-act="reset">学習記録をリセット</button></div>`;
 }
 
+function extra(q) {
+  if (q.code) return `<pre class="code" tabindex="0">${esc(q.code)}</pre>`;
+  if (q.tbl) return `<div class="tw"><table>${q.tbl.map((r, i) => `<tr>${r.map((c, j) => i === 0 || (j === 0 && q.tbl[0][0] === '') ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  return '';
+}
+
 function quizView() {
   const d = S.daily, q = BY[d.ids[d.idx]], answered = d.picked != null;
   const last = d.idx === d.ids.length - 1;
-  const ch = q.c.map((c, i) => {
+  const ord = ordOf(d, q.id);
+  const ch = ord.map((i, pos) => {
+    const c = q.c[i];
     let cls = '';
     if (answered) cls = i === q.a ? 'right' : i === d.picked ? 'wrong' : 'dim';
-    return `<button class="ch ${cls}" data-act="ans" data-i="${i}" ${answered ? 'disabled' : ''}><span class="k">${LABEL[i]}</span><span>${esc(c)}</span></button>`;
+    return `<button class="ch ${cls}" data-act="ans" data-i="${i}" ${answered ? 'disabled' : ''}><span class="k">${LABEL[pos]}</span><span>${esc(c)}</span></button>`;
   }).join('');
   let fb = '';
   if (answered) {
     const ok = d.picked === q.a;
-    fb = `<div class="fb ${ok ? 'ok' : 'ng'}"><h3>${ok ? '正解！' : '不正解'}</h3>
-      ${ok ? '' : `<p>正解：<b>${LABEL[q.a]}　${esc(q.c[q.a])}</b></p>`}<p>${esc(q.e)}</p></div>
+    fb = `<div role="status" class="fb ${ok ? 'ok' : 'ng'}"><h3>${ok ? '正解！' : '不正解'}</h3>
+      ${ok ? '' : `<p>正解：<b>${LABEL[ord.indexOf(q.a)]}　${esc(q.c[q.a])}</b></p>`}<p>${esc(q.e)}</p></div>
       <button class="btn next" data-act="next">${last ? '結果を見る' : '次の問題へ'}</button>`;
   }
   return `
   <div class="top"><button class="x" data-act="home" aria-label="中断してホームへ">×</button>
     <div class="prog"><div class="bar"><i style="width:${(d.idx + (answered ? 1 : 0)) / d.ids.length * 100}%"></i></div></div>
     <div class="cnt">${d.idx + 1}/${d.ids.length}</div></div>
-  <div class="card"><span class="chip">${esc(q.cat)}</span><p class="q">${esc(q.q)}</p>
+  <div class="card"><span class="chip">${d.retry ? '解き直し・' : ''}${esc(q.cat)}</span><p class="q">${esc(q.q)}</p>${extra(q)}
   <div class="choices">${ch}</div></div>${fb}`;
 }
 
@@ -272,13 +348,14 @@ function resultView() {
   const msg = c === n ? '全問正解！すばらしい' : c / n >= 0.7 ? 'いい調子です' : '間違えた問題は、また近いうちに出題されます';
   const list = d.res.map(r => {
     const q = BY[r.id];
-    return `<div class="rl"><span class="m ${r.ok ? 'o' : 'bad'}">${r.ok ? '○' : '×'}</span><div>${esc(q.q)}
+    return `<div class="rl"><span class="m ${r.ok ? 'o' : 'bad'}">${r.ok ? '○' : '×'}</span><div>${esc(q.q)}${extra(q)}
       <small>答え：${esc(q.c[q.a])}${r.ok ? '' : '　／　あなたの回答：' + esc(q.c[r.pick])}</small></div></div>`;
   }).join('');
   return `
   <div class="card"><div class="score"><b>${c}</b><span> / ${n}</span></div><p class="msg">${msg}</p></div>
   <div class="card"><p class="sect">今回の問題</p>${list}</div>
-  <div style="margin-top:14px"><button class="btn" data-act="start">もう1セット挑戦（${S.n}問）</button>
+  <div style="margin-top:14px">${c < n ? `<button class="btn" data-act="retry">間違えた${n - c}問を解き直す</button>` : ''}
+  <button class="btn ${c < n ? 'sec' : ''}" data-act="start">もう1セット挑戦（${S.n}問）</button>
   <button class="btn sec" data-act="home">ホームに戻る</button></div>`;
 }
 
@@ -293,6 +370,8 @@ app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act;
   if (a === 'start') startSet();
+  else if (a === 'cat') startSet(el.dataset.cat);
+  else if (a === 'retry') startRetry();
   else if (a === 'resume') { view = 'quiz'; render(); }
   else if (a === 'ans') answer(Number(el.dataset.i));
   else if (a === 'next') next();
@@ -304,7 +383,9 @@ app.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (view !== 'quiz') return;
-  if (e.key >= '1' && e.key <= '4') answer(Number(e.key) - 1);
+  if (e.key >= '1' && e.key <= '4') {
+    const d = S.daily; if (d && !d.done) answer(ordOf(d, d.ids[d.idx])[Number(e.key) - 1]);
+  }
   else if (e.key === 'Enter' || e.key === ' ') { if (S.daily && S.daily.picked != null) { e.preventDefault(); next(); } }
 });
 // 日付をまたいで開きっぱなしの場合に、ホーム画面の表示を更新する

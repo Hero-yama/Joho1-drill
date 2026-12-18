@@ -1,8 +1,10 @@
 # questions_src.py から questions.json と index.html を生成する
 # 使い方: python -I build.py
+import hashlib
 import json
 import os
 import random
+import re
 import struct
 import sys
 import zlib
@@ -14,12 +16,21 @@ from questions_src import Q, SRC  # noqa: E402
 
 def make_questions():
     out = []
-    for i, (cat, q, ans, wrong, exp) in enumerate(Q, start=1):
+    used = set()
+    for i, cat, q, ans, wrong, exp, *rest in Q:
+        assert i not in used, f"番号が重複しています: {i}"
+        used.add(i)
+        assert len(set(wrong)) == 3, f"誤答が重複しています: {q}"
+        marked = [c for c in [ans] + wrong if "（" in c]
+        assert marked != [ans], f"正解だけにかっこ書きがあります: {q}"
         assert len(wrong) == 3, f"誤答が3つではありません: {q}"
         assert ans not in wrong, f"正解が誤答に含まれています: {q}"
         choices = [ans] + wrong
         random.Random(i * 7919).shuffle(choices)  # 問題ごとに固定のシャッフル
-        out.append({"id": i, "cat": cat, "q": q, "c": choices, "a": choices.index(ans), "e": exp, "s": SRC})
+        item = {"id": i, "cat": cat, "q": q, "c": choices, "a": choices.index(ans), "e": exp, "s": SRC if i <= 167 else "自作"}
+        if rest:
+            item.update(rest[0])  # code（プログラム）または tbl（表）
+        out.append(item)
     return out
 
 
@@ -55,6 +66,15 @@ def main():
     html = tpl.replace("/*__QUESTIONS__*/[]", data)
     with open(os.path.join(here, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
+    # 内容が変わると sw.js の VERSION も自動で変わり、端末のキャッシュが更新される
+    sw_path = os.path.join(here, "sw.js")
+    with open(sw_path, encoding="utf-8") as f:
+        sw = f.read()
+    ver = "joho1-" + hashlib.sha256(html.encode("utf-8")).hexdigest()[:10]
+    sw, n = re.subn(r'const VERSION = "[^"]*"', f'const VERSION = "{ver}"', sw)
+    assert n == 1, "sw.js の VERSION が見つかりません"
+    with open(sw_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(sw)
     for size in (180, 192, 512):
         make_png(os.path.join(here, f"icon-{size}.png"), size)
     cats = {}
