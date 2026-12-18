@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="情報Ⅰドリル">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>情報Ⅰ 毎日ドリル</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --text:#0f172a; --sub:#64748b; --line:#e2e8f0;
+  --pri:#2563eb; --pri-d:#1d4ed8; --pri-l:#dbeafe;
+  --ok:#16a34a; --ok-l:#dcfce7; --ng:#dc2626; --ng-l:#fee2e2;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1220; --card:#131c2e; --text:#e5e7eb; --sub:#94a3b8; --line:#243049;
+    --pri:#3b82f6; --pri-d:#60a5fa; --pri-l:#172554;
+    --ok:#22c55e; --ok-l:#052e16; --ng:#f87171; --ng-l:#450a0a;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  line-height:1.6;-webkit-text-size-adjust:100%}
+#app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+h1{font-size:20px;margin:0}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--card);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--sub)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;
+  background:var(--pri);color:#fff;cursor:pointer;min-height:56px}
+.btn:active{background:var(--pri-d)}
+.btn.sec{background:var(--card);color:var(--pri);box-shadow:inset 0 0 0 2px var(--pri)}
+.btn.sec:active{background:var(--pri-l)}
+.btn + .btn{margin-top:10px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:3px;margin-top:8px}
+.seg button{flex:1;border:0;background:transparent;color:var(--sub);font-size:15px;padding:10px 0;border-radius:10px;cursor:pointer;min-height:44px}
+.seg button.on{background:var(--card);color:var(--pri);font-weight:700;box-shadow:var(--shadow)}
+.sect{font-size:14px;font-weight:700;margin:0 0 4px}
+.cat{padding:9px 0;border-top:1px solid var(--line)}
+.cat:first-of-type{border-top:0}
+.cat .row{display:flex;justify-content:space-between;font-size:14px}
+.cat .row span:last-child{color:var(--sub);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-top:6px;overflow:hidden;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.bar .seen{background:var(--pri-l)}
+.bar .mas{background:var(--pri)}
+.legend{font-size:12px;color:var(--sub);margin-top:8px;display:flex;gap:14px}
+.legend em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;font-style:normal}
+.link{background:none;border:0;color:var(--sub);font-size:13px;text-decoration:underline;padding:12px;cursor:pointer}
+/* クイズ */
+.top{display:flex;align-items:center;gap:12px}
+.x{border:0;background:var(--card);color:var(--sub);width:44px;height:44px;border-radius:12px;font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+.prog{flex:1}
+.prog .bar{margin:0;height:10px}
+.prog .bar i{background:var(--pri)}
+.cnt{font-size:14px;font-variant-numeric:tabular-nums;color:var(--sub);min-width:44px;text-align:right}
+.chip{display:inline-block;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-l);border-radius:99px;padding:3px 10px}
+.q{font-size:19px;font-weight:600;margin:10px 0 0;line-height:1.7}
+.choices{margin-top:16px;display:grid;gap:10px}
+.ch{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:2px solid var(--line);background:var(--card);color:var(--text);
+  border-radius:14px;padding:14px;font-size:17px;cursor:pointer;min-height:58px;font-family:inherit}
+.ch:active{background:var(--pri-l)}
+.ch .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--sub);display:grid;place-items:center;font-size:14px;font-weight:700}
+.ch.right{border-color:var(--ok);background:var(--ok-l)}
+.ch.right .k{background:var(--ok);color:#fff}
+.ch.wrong{border-color:var(--ng);background:var(--ng-l)}
+.ch.wrong .k{background:var(--ng);color:#fff}
+.ch:disabled{cursor:default;opacity:1}
+.ch.dim{opacity:.75}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--card);box-shadow:var(--shadow);border-left:6px solid var(--ok)}
+.fb.ng{border-left-color:var(--ng)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb.ok h3{color:var(--ok)} .fb.ng h3{color:var(--ng)}
+.fb p{margin:4px 0 0;font-size:15px}
+.next{margin-top:14px}
+/* 結果 */
+.score{text-align:center;padding:10px 0 6px}
+.score b{font-size:64px;line-height:1.1;font-variant-numeric:tabular-nums}
+.score span{font-size:22px;color:var(--sub)}
+.msg{text-align:center;font-size:16px;margin:0 0 4px}
+.rl{display:grid;grid-template-columns:24px 1fr;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.rl:first-child{border-top:0}
+.rl .m{font-weight:700}
+.rl .m.o{color:var(--ok)} .rl .m.bad{color:var(--ng)}
+.rl small{display:block;color:var(--sub)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const QS = /*__QUESTIONS__*/[];
+const BY = {}; QS.forEach(q => BY[q.id] = q);
+const CATS = []; QS.forEach(q => { if (!CATS.includes(q.cat)) CATS.push(q.cat); });
+const KEY = 'joho1.v1';
+const INTERVAL = [0, 1, 3, 7, 14];   // 習熟度ごとの次回出題までの日数
+const LABEL = ['ア', 'イ', 'ウ', 'エ'];
+
+/* ---------- 保存データ ---------- */
+function fresh() { return { box: {}, hist: {}, daily: null, n: 5 }; }
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) return Object.assign(fresh(), JSON.parse(r)); } catch (e) {}
+  return fresh();
+}
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- 日付・乱数 ---------- */
+function ymd(d = new Date()) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function addDays(s, n) { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); }
+function rng(seed) {
+  let h = 1779033703 ^ seed.length;
+  for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+  let a = h >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0; let t = a;
+    t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, r) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- 出題ロジック ---------- */
+// 復習期限が来た問題（間違えた問題ほど優先）→ 未出題の問題 → 先の復習分、の順に選ぶ
+function pickIds(n) {
+  const t = ymd();
+  const h = S.hist[t] || { sets: 0, ids: [] };
+  const r = rng(t + ':' + (h.sets || 0));
+  const asked = new Set(h.ids || []);
+  const bx = id => S.box[id];
+  const dueQ = QS.filter(q => bx(q.id) && bx(q.id).due <= t && !asked.has(q.id))
+    .sort((a, b) => bx(a.id).b - bx(b.id).b || bx(a.id).due.localeCompare(bx(b.id).due));
+  const newQ = shuffle(QS.filter(q => !bx(q.id) && !asked.has(q.id)), r);
+  const restQ = QS.filter(q => bx(q.id) && bx(q.id).due > t && !asked.has(q.id))
+    .sort((a, b) => bx(a.id).due.localeCompare(bx(b.id).due));
+  const maxDue = Math.ceil(n * 0.6);
+  let out = dueQ.slice(0, maxDue);
+  out = out.concat(newQ.slice(0, n - out.length));
+  if (out.length < n) out = out.concat(dueQ.slice(maxDue, maxDue + n - out.length));
+  if (out.length < n) out = out.concat(restQ.slice(0, n - out.length));
+  if (out.length < n) out = out.concat(shuffle(QS.filter(q => !out.includes(q)), r).slice(0, n - out.length));
+  return shuffle(out, r).map(q => q.id);
+}
+
+function startSet() {
+  const t = ymd();
+  const ids = pickIds(S.n);
+  const h = S.hist[t] || (S.hist[t] = { n: 0, c: 0, sets: 0, ids: [] });
+  h.sets = (h.sets || 0) + 1;
+  h.ids = (h.ids || []).concat(ids);
+  S.daily = { date: t, ids, idx: 0, res: [], picked: null, done: false };
+  save(); view = 'quiz'; render();
+}
+
+function answer(i) {
+  const d = S.daily; if (!d || d.picked != null || d.done) return;
+  const q = BY[d.ids[d.idx]], ok = i === q.a, t = ymd();
+  d.picked = i; d.res.push({ id: q.id, ok, pick: i });
+  const b = S.box[q.id] || { b: 0, due: t, seen: 0, ok: 0 };
+  b.seen++; if (ok) b.ok++;
+  b.b = ok ? Math.min(b.b + 1, 4) : 0;
+  b.due = addDays(t, ok ? INTERVAL[b.b] : 0);
+  S.box[q.id] = b;
+  const h = S.hist[t] || (S.hist[t] = { n: 0, c: 0, sets: 1, ids: [] });
+  h.n++; if (ok) h.c++;
+  save(); render();
+}
+
+function next() {
+  const d = S.daily; if (!d || d.picked == null) return;
+  d.idx++; d.picked = null;
+  if (d.idx >= d.ids.length) { d.done = true; view = 'result'; }
+  save(); render(); window.scrollTo(0, 0);
+}
+
+function streak() {
+  let d = ymd(); if (!(S.hist[d] && S.hist[d].n > 0)) d = addDays(d, -1);
+  let c = 0; while (S.hist[d] && S.hist[d].n > 0) { c++; d = addDays(d, -1); }
+  return c;
+}
+
+/* ---------- 画面 ---------- */
+let view = 'home';
+const app = document.getElementById('app');
+
+function homeView() {
+  const t = ymd(), h = S.hist[t] || { n: 0, c: 0 };
+  const seenN = Object.keys(S.box).length;
+  const tot = Object.values(S.box).reduce((a, b) => [a[0] + b.seen, a[1] + b.ok], [0, 0]);
+  const rate = tot[0] ? Math.round(tot[1] / tot[0] * 100) + '%' : '–';
+  const weak = Object.values(S.box).filter(b => b.b === 0).length;
+  const d = S.daily, resumable = d && d.date === t && !d.done;
+  const wd = '日月火水木金土'[new Date().getDay()];
+  const dt = new Date();
+  let btn;
+  if (resumable) btn = `<button class="btn" data-act="resume">続きからはじめる（${d.idx}/${d.ids.length}）</button>`;
+  else if (h.sets > 0) btn = `<button class="btn" data-act="start">もう1セット挑戦（${S.n}問）</button>`;
+  else btn = `<button class="btn" data-act="start">今日の${S.n}問をはじめる</button>`;
+  const todayLine = h.n > 0 ? `今日：${h.n}問に回答、${h.c}問正解` : '今日はまだ解いていません';
+  const cats = CATS.map(c => {
+    const qs = QS.filter(q => q.cat === c);
+    const seen = qs.filter(q => S.box[q.id]).length;
+    const mas = qs.filter(q => S.box[q.id] && S.box[q.id].b >= 3).length;
+    return `<div class="cat"><div class="row"><span>${esc(c)}</span><span>定着 ${mas} / ${qs.length}</span></div>
+      <div class="bar"><i class="seen" style="width:${seen / qs.length * 100}%"></i><i class="mas" style="width:${mas / qs.length * 100}%"></i></div></div>`;
+  }).join('');
+  return `
+  <div class="head"><div><h1>情報Ⅰ 毎日ドリル</h1><div class="sub">${dt.getMonth() + 1}月${dt.getDate()}日（${wd}）</div></div></div>
+  <div class="stats">
+    <div class="stat"><b>${streak()}</b><span>連続日数</span></div>
+    <div class="stat"><b>${rate}</b><span>累計正答率</span></div>
+    <div class="stat"><b>${weak}</b><span>要復習</span></div>
+  </div>
+  <div class="card">
+    <div class="sub" style="margin-bottom:10px">${todayLine}</div>
+    ${btn}
+    <div class="sub" style="margin-top:14px">1回の問題数</div>
+    <div class="seg">${[5, 10, 20].map(n => `<button data-act="n" data-n="${n}" class="${S.n === n ? 'on' : ''}">${n}問</button>`).join('')}</div>
+  </div>
+  <div class="card">
+    <p class="sect">分野ごとの進み具合</p>
+    ${cats}
+    <div class="legend"><span><em style="background:var(--pri-l)"></em>出題済み（${seenN}/${QS.length}）</span><span><em style="background:var(--pri)"></em>定着</span></div>
+  </div>
+  <div style="text-align:center"><button class="link" data-act="reset">学習記録をリセット</button></div>`;
+}
+
+function quizView() {
+  const d = S.daily, q = BY[d.ids[d.idx]], answered = d.picked != null;
+  const last = d.idx === d.ids.length - 1;
+  const ch = q.c.map((c, i) => {
+    let cls = '';
+    if (answered) cls = i === q.a ? 'right' : i === d.picked ? 'wrong' : 'dim';
+    return `<button class="ch ${cls}" data-act="ans" data-i="${i}" ${answered ? 'disabled' : ''}><span class="k">${LABEL[i]}</span><span>${esc(c)}</span></button>`;
+  }).join('');
+  let fb = '';
+  if (answered) {
+    const ok = d.picked === q.a;
+    fb = `<div class="fb ${ok ? 'ok' : 'ng'}"><h3>${ok ? '正解！' : '不正解'}</h3>
+      ${ok ? '' : `<p>正解：<b>${LABEL[q.a]}　${esc(q.c[q.a])}</b></p>`}<p>${esc(q.e)}</p></div>
+      <button class="btn next" data-act="next">${last ? '結果を見る' : '次の問題へ'}</button>`;
+  }
+  return `
+  <div class="top"><button class="x" data-act="home" aria-label="中断してホームへ">×</button>
+    <div class="prog"><div class="bar"><i style="width:${(d.idx + (answered ? 1 : 0)) / d.ids.length * 100}%"></i></div></div>
+    <div class="cnt">${d.idx + 1}/${d.ids.length}</div></div>
+  <div class="card"><span class="chip">${esc(q.cat)}</span><p class="q">${esc(q.q)}</p>
+  <div class="choices">${ch}</div></div>${fb}`;
+}
+
+function resultView() {
+  const d = S.daily, n = d.res.length, c = d.res.filter(r => r.ok).length;
+  const msg = c === n ? '全問正解！すばらしい' : c / n >= 0.7 ? 'いい調子です' : '間違えた問題は、また近いうちに出題されます';
+  const list = d.res.map(r => {
+    const q = BY[r.id];
+    return `<div class="rl"><span class="m ${r.ok ? 'o' : 'bad'}">${r.ok ? '○' : '×'}</span><div>${esc(q.q)}
+      <small>答え：${esc(q.c[q.a])}${r.ok ? '' : '　／　あなたの回答：' + esc(q.c[r.pick])}</small></div></div>`;
+  }).join('');
+  return `
+  <div class="card"><div class="score"><b>${c}</b><span> / ${n}</span></div><p class="msg">${msg}</p></div>
+  <div class="card"><p class="sect">今回の問題</p>${list}</div>
+  <div style="margin-top:14px"><button class="btn" data-act="start">もう1セット挑戦（${S.n}問）</button>
+  <button class="btn sec" data-act="home">ホームに戻る</button></div>`;
+}
+
+function render() {
+  if (view === 'quiz' && !(S.daily && !S.daily.done)) view = 'home';
+  if (view === 'result' && !(S.daily && S.daily.done)) view = 'home';
+  app.innerHTML = view === 'quiz' ? quizView() : view === 'result' ? resultView() : homeView();
+}
+
+/* ---------- 操作 ---------- */
+app.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act;
+  if (a === 'start') startSet();
+  else if (a === 'resume') { view = 'quiz'; render(); }
+  else if (a === 'ans') answer(Number(el.dataset.i));
+  else if (a === 'next') next();
+  else if (a === 'home') { view = 'home'; render(); window.scrollTo(0, 0); }
+  else if (a === 'n') { S.n = Number(el.dataset.n); save(); render(); }
+  else if (a === 'reset') {
+    if (confirm('学習記録（連続日数・正答率・復習予定）をすべて消します。よろしいですか？')) { S = fresh(); save(); view = 'home'; render(); }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (view !== 'quiz') return;
+  if (e.key >= '1' && e.key <= '4') answer(Number(e.key) - 1);
+  else if (e.key === 'Enter' || e.key === ' ') { if (S.daily && S.daily.picked != null) { e.preventDefault(); next(); } }
+});
+// 日付をまたいで開きっぱなしの場合に、ホーム画面の表示を更新する
+document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'home') render(); });
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
+</script>
+</body>
+</html>
