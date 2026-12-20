@@ -1,6 +1,6 @@
 // オフラインでも動くようにする簡易Service Worker
 // ページ本体は通信を優先し、つながらないときだけ保存済みのものを使う。VERSION は build.py が自動で更新する
-const VERSION = "joho1-670c321bc2";
+const VERSION = "joho1-e183732e0c";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 
 self.addEventListener("install", (e) => {

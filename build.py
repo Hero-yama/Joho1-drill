@@ -14,10 +14,24 @@ sys.path.insert(0, here)
 from questions_src import Q, SRC  # noqa: E402
 
 
+def load_extra():
+    # 動画「基礎」「演習」から作った問題。questions_kiso_*.py / questions_enshu_*.py の変数 Q を読む
+    import importlib
+    import glob
+
+    rows = []
+    for prefix, label in (("questions_kiso_", "基礎動画"), ("questions_enshu_", "演習動画")):
+        for path in sorted(glob.glob(os.path.join(here, prefix + "*.py"))):
+            mod = importlib.import_module(os.path.splitext(os.path.basename(path))[0])
+            rows += [(row, label) for row in mod.Q]
+    return rows
+
+
 def make_questions():
     out = []
     used = set()
-    for i, cat, q, ans, wrong, exp, *rest in Q:
+    allq = [(row, SRC if row[0] <= 167 else "自作") for row in Q] + load_extra()
+    for (i, cat, q, ans, wrong, exp, *rest), src in allq:
         assert i not in used, f"番号が重複しています: {i}"
         used.add(i)
         assert len(set(wrong)) == 3, f"誤答が重複しています: {q}"
@@ -27,7 +41,7 @@ def make_questions():
         assert ans not in wrong, f"正解が誤答に含まれています: {q}"
         choices = [ans] + wrong
         random.Random(i * 7919).shuffle(choices)  # 問題ごとに固定のシャッフル
-        item = {"id": i, "cat": cat, "q": q, "c": choices, "a": choices.index(ans), "e": exp, "s": SRC if i <= 167 else "自作"}
+        item = {"id": i, "cat": cat, "q": q, "c": choices, "a": choices.index(ans), "e": exp, "s": src}
         if rest:
             item.update(rest[0])  # code（プログラム）または tbl（表）
         out.append(item)
